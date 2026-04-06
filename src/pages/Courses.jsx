@@ -1,27 +1,46 @@
-import { useState } from 'react';
 import { X, Search, Loader2, Filter, MapPin, Clock } from 'lucide-react';
+import { supabase } from '../lib/supabase';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import toast from 'react-hot-toast';
 
 export default function Courses() {
+  const { user } = useSelector(state => state.auth);
   const categories = ['All Categories', 'Blockchain', 'Designing', 'Development', 'Entrepreneurship', 'Language', 'Networking', 'Vocational Training Courses'];
   const [activeCategory, setActiveCategory] = useState('All Categories');
 
-  const [courses] = useState([
-    { id: 1, title: 'Flutter App Development with AI', description: 'Flutter, Dart, Firebase, Riverpod, State Builders, Operators, Animation...', duration: '6 months', image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', status: 'Open', category: 'Development', location: 'Karachi' },
-    { id: 2, title: 'IT Professional', description: 'A comprehensive program for computer and IT professionals.', duration: '6 months', image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', status: 'Open', category: 'Networking', location: 'Islamabad' },
-    { id: 3, title: 'AI & Chatbot Development', description: 'Build cutting edge applications using AI, automation, Amazon...', duration: '4 months', image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', status: 'Open', category: 'Development', location: 'Lahore' },
-    { id: 4, title: 'Python Programming', description: 'An introduction to programming and the Python language is provided in...', duration: '4 months', image: 'https://images.unsplash.com/photo-1526379095098-d400fd0bfce8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', status: 'Open', category: 'Development', location: 'Karachi' },
-    { id: 5, title: 'CCTV Camera Installation', description: 'CCTV Installation training covering wiring, configuration, and monitoring.', duration: '3 months', image: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', status: 'Closed', category: 'Vocational Training Courses', location: 'Karachi' },
-    { id: 6, title: 'Generative AI & Chatbot', description: 'Learn to create, run, and build ChatGPT-like Chatbots using AI, Data Flow, Meta, Slack, Alexa, Apps, Google DR.', duration: '4 months', image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', status: 'Open', category: 'Development', location: 'Islamabad' },
-    { id: 7, title: 'Graphic Designing', description: 'Master Adobe Photoshop, Illustrator, Figma and visual communication.', duration: '3 months', image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', status: 'Open', category: 'Designing', location: 'Karachi' },
-    { id: 8, title: 'Cyber Security', description: 'Enterprise network security concepts for implementing security protocols.', duration: '4 months', image: 'https://images.unsplash.com/photo-1563986768609-322da13575f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', status: 'Open', category: 'Networking', location: 'Lahore' },
-    { id: 9, title: 'Video Animation', description: 'The video editor is responsible for adding effects, transitions, formats...', duration: '3 months', image: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', status: 'Open', category: 'Designing', location: 'Karachi' },
-  ]);
+  const [courses, setCourses] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchCourses = async () => {
+      const { data, error } = await supabase.from('courses').select('*');
+      if (data) setCourses(data);
+      setIsLoading(false);
+    };
+    fetchCourses();
+  }, []);
 
   const [search, setSearch] = useState('');
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Application form state
+  const [appFormData, setAppFormData] = useState({
+    country: 'Pakistan',
+    city: 'Karachi',
+    campus: 'Gulshan Campus',
+    fullName: '',
+    fatherName: '',
+    email: '',
+    phone: '',
+    cnic: '',
+    dateOfBirth: '',
+    qualification: 'Matric',
+    computerProficiency: 'Beginner',
+    termsAccepted: false
+  });
 
   const filteredCourses = courses.filter(course => {
     const matchSearch = course.title.toLowerCase().includes(search.toLowerCase());
@@ -29,21 +48,64 @@ export default function Courses() {
     return matchSearch && matchCategory;
   });
 
-  const handleApply = (e) => {
+  const handleApply = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+
+    try {
+      const applicationData = {
+        student_id: null, // Student hasn't signed up yet - will be linked after admin approval
+        student_name: appFormData.fullName,
+        student_email: appFormData.email,
+        student_phone: appFormData.phone,
+        student_cnic: appFormData.cnic,
+        father_name: appFormData.fatherName,
+        course_id: selectedCourse.id,
+        country: appFormData.country,
+        city: appFormData.city,
+        campus: appFormData.campus,
+        qualification: appFormData.qualification,
+        computer_proficiency: appFormData.computerProficiency,
+        date_of_birth: appFormData.dateOfBirth || null,
+        status: 'Pending'
+      };
+
+      const { data, error } = await supabase
+        .from('course_applications')
+        .insert([applicationData])
+        .select();
+
+      if (error) throw error;
+
+      toast.success('Application submitted successfully! Admin will review your application.');
       setSelectedCourse(null);
-      toast.success('Application submitted successfully!');
-    }, 1500);
+      setAppFormData({
+        country: 'Pakistan',
+        city: 'Karachi',
+        campus: 'Gulshan Campus',
+        fullName: '',
+        fatherName: '',
+        email: '',
+        phone: '',
+        cnic: '',
+        dateOfBirth: '',
+        qualification: 'Matric',
+        computerProficiency: 'Beginner',
+        termsAccepted: false
+      });
+    } catch (err) {
+      console.error('Application error:', err);
+      toast.error(err.message || 'Failed to submit application');
+    }
+
+    setIsSubmitting(false);
   };
 
   return (
     <div>
       {/* Teal Gradient Header */}
       <div className="smit-gradient-header py-12 px-6">
-        <div className="container mx-auto">
+        <div className="max-w-7xl mx-auto">
           <div className="flex items-center gap-2 text-white/60 text-sm mb-3">
             <Link to="/" className="hover:text-white transition-colors">🏠</Link>
             <span>/</span>
@@ -54,7 +116,7 @@ export default function Courses() {
         </div>
       </div>
 
-      <div className="container mx-auto px-6 py-10">
+      <div className="max-w-7xl mx-auto px-6 py-10">
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Left Sidebar */}
           <aside className="w-full lg:w-72 shrink-0 space-y-6">
@@ -131,11 +193,13 @@ export default function Courses() {
 
             {/* Cards Grid */}
             <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
-              {filteredCourses.length > 0 ? (
+              {isLoading ? (
+                <div className="col-span-full py-20 flex justify-center"><Loader2 className="animate-spin text-smit-blue" size={40} /></div>
+              ) : filteredCourses.length > 0 ? (
                 filteredCourses.map(course => (
-                  <div key={course.id} className="card overflow-hidden group flex flex-col h-full">
+                  <div key={course.id} className="card overflow-hidden group flex flex-col h-full hover:shadow-xl transition-shadow">
                     <div className="relative h-44 overflow-hidden bg-gray-100">
-                      {course.status === 'Open' ? (
+                      {course.isOpen ? (
                         <div className="absolute top-3 right-3 bg-orange-500 text-white text-[9px] font-bold uppercase tracking-wider py-1 px-2.5 rounded shadow z-10">
                           Admissions Open
                         </div>
@@ -145,9 +209,9 @@ export default function Courses() {
                         </div>
                       )}
                       <img
-                        src={course.image}
+                        src={course.image_url || 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80'}
                         alt={course.title}
-                        className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${course.status === 'Closed' ? 'grayscale opacity-70' : ''}`}
+                        className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${!course.isOpen ? 'grayscale opacity-70' : ''}`}
                       />
                     </div>
                     <div className="p-5 flex flex-col flex-grow">
@@ -156,13 +220,13 @@ export default function Courses() {
                       </h3>
                       <div className="flex items-center gap-3 text-xs text-gray-400 mb-3">
                         <span className="flex items-center gap-1"><Clock size={12} /> {course.duration}</span>
-                        <span className="flex items-center gap-1"><MapPin size={12} /> {course.location}</span>
+                        <span className="flex items-center gap-1"><MapPin size={12} /> {course.location || 'All Campuses'}</span>
                       </div>
                       <p className="text-gray-500 text-xs line-clamp-2 mb-5 leading-relaxed">
                         {course.description}
                       </p>
                       <div className="mt-auto">
-                        {course.status === 'Open' ? (
+                        {course.isOpen ? (
                           <button onClick={() => setSelectedCourse(course)} className="btn-smit w-full py-2.5 text-sm">
                             Enroll Now
                           </button>
@@ -177,8 +241,8 @@ export default function Courses() {
                 ))
               ) : (
                 <div className="col-span-full py-16 text-center bg-gray-50 rounded-xl border border-dashed border-gray-300">
-                  <p className="font-bold text-gray-600 mb-1">No Courses Found</p>
-                  <p className="text-gray-400 text-sm">Try a different search or category.</p>
+                  <p className="font-bold text-gray-600 mb-1">No Courses Available</p>
+                  <p className="text-gray-400 text-sm">Please check back later or try a different filter.</p>
                 </div>
               )}
             </div>
@@ -216,13 +280,21 @@ export default function Courses() {
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
                     <label className="text-sm font-semibold text-gray-700 block mb-1.5">Select Country *</label>
-                    <select className="input-field">
+                    <select
+                      value={appFormData.country}
+                      onChange={e => setAppFormData({ ...appFormData, country: e.target.value })}
+                      className="input-field"
+                    >
                       <option>Pakistan</option>
                     </select>
                   </div>
                   <div>
                     <label className="text-sm font-semibold text-gray-700 block mb-1.5">Select City *</label>
-                    <select className="input-field">
+                    <select
+                      value={appFormData.city}
+                      onChange={e => setAppFormData({ ...appFormData, city: e.target.value })}
+                      className="input-field"
+                    >
                       <option>Karachi</option>
                       <option>Lahore</option>
                       <option>Islamabad</option>
@@ -234,7 +306,11 @@ export default function Courses() {
                   </div>
                   <div>
                     <label className="text-sm font-semibold text-gray-700 block mb-1.5">Select Campus</label>
-                    <select className="input-field">
+                    <select
+                      value={appFormData.campus}
+                      onChange={e => setAppFormData({ ...appFormData, campus: e.target.value })}
+                      className="input-field"
+                    >
                       <option>Gulshan Campus</option>
                       <option>Bahadurabad Campus</option>
                       <option>Numaish Campus</option>
@@ -252,27 +328,67 @@ export default function Courses() {
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
                     <label className="text-sm font-semibold text-gray-700 block mb-1.5">Full Name *</label>
-                    <input required type="text" className="input-field" placeholder="Enter your full name" />
+                    <input
+                      required
+                      type="text"
+                      value={appFormData.fullName}
+                      onChange={e => setAppFormData({ ...appFormData, fullName: e.target.value })}
+                      className="input-field"
+                      placeholder="Enter your full name"
+                    />
                   </div>
                   <div>
                     <label className="text-sm font-semibold text-gray-700 block mb-1.5">Father Name *</label>
-                    <input required type="text" className="input-field" placeholder="Enter father's name" />
+                    <input
+                      required
+                      type="text"
+                      value={appFormData.fatherName}
+                      onChange={e => setAppFormData({ ...appFormData, fatherName: e.target.value })}
+                      className="input-field"
+                      placeholder="Enter father's name"
+                    />
                   </div>
                   <div>
                     <label className="text-sm font-semibold text-gray-700 block mb-1.5">Email *</label>
-                    <input required type="email" className="input-field" placeholder="your@email.com" />
+                    <input
+                      required
+                      type="email"
+                      value={appFormData.email}
+                      onChange={e => setAppFormData({ ...appFormData, email: e.target.value })}
+                      className="input-field"
+                      placeholder="your@email.com"
+                    />
                   </div>
                   <div>
                     <label className="text-sm font-semibold text-gray-700 block mb-1.5">Phone *</label>
-                    <input required type="text" className="input-field" placeholder="0300-0000000" />
+                    <input
+                      required
+                      type="text"
+                      value={appFormData.phone}
+                      onChange={e => setAppFormData({ ...appFormData, phone: e.target.value })}
+                      className="input-field"
+                      placeholder="0300-0000000"
+                    />
                   </div>
                   <div>
                     <label className="text-sm font-semibold text-gray-700 block mb-1.5">CNIC / B-Form Number *</label>
-                    <input required type="text" className="input-field" placeholder="00000-0000000-0" />
+                    <input
+                      required
+                      type="text"
+                      value={appFormData.cnic}
+                      onChange={e => setAppFormData({ ...appFormData, cnic: e.target.value })}
+                      className="input-field"
+                      placeholder="00000-0000000-0"
+                    />
                   </div>
                   <div>
                     <label className="text-sm font-semibold text-gray-700 block mb-1.5">Date of Birth</label>
-                    <input type="date" className="input-field" />
+                    <input
+                      type="date"
+                      value={appFormData.dateOfBirth}
+                      onChange={e => setAppFormData({ ...appFormData, dateOfBirth: e.target.value })}
+                      className="input-field"
+                    />
                   </div>
                 </div>
               </div>
@@ -286,7 +402,11 @@ export default function Courses() {
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
                     <label className="text-sm font-semibold text-gray-700 block mb-1.5">Highest Qualification *</label>
-                    <select className="input-field">
+                    <select
+                      value={appFormData.qualification}
+                      onChange={e => setAppFormData({ ...appFormData, qualification: e.target.value })}
+                      className="input-field"
+                    >
                       <option>Matric</option>
                       <option>Intermediate</option>
                       <option>Undergraduate</option>
@@ -295,7 +415,11 @@ export default function Courses() {
                   </div>
                   <div>
                     <label className="text-sm font-semibold text-gray-700 block mb-1.5">Computer Proficiency *</label>
-                    <select className="input-field">
+                    <select
+                      value={appFormData.computerProficiency}
+                      onChange={e => setAppFormData({ ...appFormData, computerProficiency: e.target.value })}
+                      className="input-field"
+                    >
                       <option>Beginner</option>
                       <option>Intermediate</option>
                       <option>Advanced</option>
@@ -308,7 +432,13 @@ export default function Courses() {
               <div className="bg-gray-50 border border-gray-200 rounded-xl p-5 space-y-3">
                 <h4 className="font-display font-bold text-sm text-gray-800">Terms and Conditions</h4>
                 <label className="flex items-start gap-3 text-sm text-gray-600">
-                  <input type="checkbox" required className="mt-1 accent-smit-blue" />
+                  <input
+                    type="checkbox"
+                    required
+                    checked={appFormData.termsAccepted}
+                    onChange={e => setAppFormData({ ...appFormData, termsAccepted: e.target.checked })}
+                    className="mt-1 accent-smit-blue"
+                  />
                   I hereby solemnly declare that all information provided is true and accurate to the best of my knowledge.
                 </label>
               </div>

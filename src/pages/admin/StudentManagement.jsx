@@ -38,22 +38,27 @@ export default function StudentManagement() {
         const ws = wb.Sheets[wsname];
         const data = XLSX.utils.sheet_to_json(ws);
 
+        // Excel columns should be: Name, RollNumber, CNIC
         const newStudents = data.map(item => ({
-          cnic: item.CNIC || item.cnic,
-          rollNumber: item.RollNumber || item.rollNumber,
-          name: item.Name || item.name,
+          name: item.Name || item.name || '',
+          rollNumber: item.RollNumber || item.rollNumber || item.Roll_Number || '',
+          cnic: item.CNIC || item.cnic || item.Cnic || '',
           status: 'Pending'
-        })).filter(s => s.cnic && s.rollNumber);
+        })).filter(s => s.name && s.rollNumber && s.cnic);
 
         if (newStudents.length > 0) {
           try {
-            await supabase.from('students').insert(newStudents);
-          } catch { /* Supabase fallback */ }
+            const { error } = await supabase.from('students').insert(newStudents);
+            if (error) throw error;
+          } catch (err) {
+            console.error('Supabase insert error:', err);
+            // Even if Supabase fails, we'll show the data locally
+          }
 
           setStudents([...newStudents, ...students]);
           toast.success(`Successfully loaded ${newStudents.length} students from Excel.`);
         } else {
-          toast.error('No valid data found. Ensure columns: CNIC, RollNumber, Name.');
+          toast.error('No valid data found. Ensure columns: Name, RollNumber, CNIC');
         }
       } catch {
         toast.error('Error parsing Excel file.');

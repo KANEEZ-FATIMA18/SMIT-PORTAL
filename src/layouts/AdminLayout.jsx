@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { LogOut, BookOpen, Users, FileText, LayoutDashboard, Menu, X, ArrowLeft, Bell, Search } from 'lucide-react';
+import { LogOut, BookOpen, Users, FileText, LayoutDashboard, Menu, X, ArrowLeft, Bell, Search, ShieldCheck, Key, FileCheck } from 'lucide-react';
 import { Outlet } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { logout } from '../store/slices/authSlice';
@@ -20,8 +20,11 @@ export default function AdminLayout() {
   const navItems = [
     { name: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
     { name: 'Courses', path: '/admin/courses', icon: BookOpen },
+    { name: 'Applications', path: '/admin/applications', icon: FileCheck },
     { name: 'Students', path: '/admin/students', icon: Users },
     { name: 'Leave Requests', path: '/admin/leaves', icon: FileText },
+    { name: 'Admin Management', path: '/admin/admins', icon: ShieldCheck },
+    { name: 'Password Reset', path: '/admin/password-reset', icon: Key },
   ];
 
   const closeSidebar = () => setIsSidebarOpen(false);

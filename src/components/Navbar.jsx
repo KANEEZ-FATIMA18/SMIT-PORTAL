@@ -10,15 +10,13 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
-    { name: 'Courses', path: '/courses', hasDropdown: true },
-    { name: 'Campuses', path: '/campuses' },
-    { name: 'Check Result', path: '/result' },
+    { name: 'Courses', path: '/courses' },
+    { name: 'Check Application', path: '/check-application' },
   ];
 
   return (
     <nav className="bg-white border-b border-gray-100 sticky top-0 z-50">
-      <div className="container mx-auto px-6 flex items-center justify-between h-20">
+      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-20">
         {/* SMIT Logo */}
         <Link to="/" className="flex items-center gap-1.5 shrink-0" onClick={() => setIsMenuOpen(false)}>
           <span className="font-display font-black text-2xl md:text-3xl tracking-tighter text-smit-blue">

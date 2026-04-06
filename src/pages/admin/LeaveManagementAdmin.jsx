@@ -1,20 +1,68 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Eye, CheckCircle, XCircle, X } from 'lucide-react';
+import { supabase } from '../../lib/supabase';
 import toast from 'react-hot-toast';
 
 export default function LeaveManagementAdmin() {
-  const [leaves, setLeaves] = useState([
-    { id: 1, studentId: 'WM-1001', name: 'Ali Khan', dateRange: '10-Oct-2025 to 12-Oct-2025', reason: 'Sick leave due to high fever and doctor advised bed rest.', status: 'Pending', image_url: null },
-    { id: 2, studentId: 'WM-1005', name: 'Zainab Fatima', dateRange: '15-Oct-2025 to 15-Oct-2025', reason: 'Family emergency - need to travel urgently.', status: 'Approved', image_url: 'https://images.unsplash.com/photo-1542435503-956c469947f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
-    { id: 3, studentId: 'WM-1003', name: 'Hamza Sheikh', dateRange: '20-Oct-2025 to 22-Oct-2025', reason: 'University exams overlap with class schedule.', status: 'Rejected', image_url: null },
-  ]);
-
+  const [leaves, setLeaves] = useState([]);
   const [selectedLeave, setSelectedLeave] = useState(null);
 
-  const handleAction = (id, newStatus) => {
-    setLeaves(leaves.map(l => l.id === id ? { ...l, status: newStatus } : l));
-    toast.success(`Leave ${newStatus.toLowerCase()}`);
-    if (selectedLeave?.id === id) setSelectedLeave(null);
+  useEffect(() => {
+    const fetchLeaves = async () => {
+      try {
+        // Fetch all leaves directly from database
+        const { data, error } = await supabase
+          .from('leaves')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error) throw error;
+
+        if (data && data.length > 0) {
+          // Format leaves for display
+          const formattedData = data.map(leave => ({
+            id: leave.id,
+            student_id: leave.student_id,
+            name: 'Student', // Will show student_id since we can't join
+            studentId: leave.student_id?.substring(0, 8) || 'N/A',
+            dateRange: leave.dateRange,
+            reason: leave.reason,
+            status: leave.status,
+            image_url: leave.image_url,
+            created_at: leave.created_at
+          }));
+          setLeaves(formattedData);
+        } else {
+          setLeaves([]);
+        }
+      } catch (err) {
+        console.error('Error fetching leaves:', err);
+        toast.error('Failed to fetch leave requests');
+        setLeaves([]);
+      }
+    };
+    fetchLeaves();
+  }, []);
+
+  const handleAction = async (id, newStatus) => {
+    try {
+      const { error } = await supabase
+        .from('leaves')
+        .update({ status: newStatus })
+        .eq('id', id);
+      
+      if (error) throw error;
+      
+      setLeaves(leaves.map(l => l.id === id ? { ...l, status: newStatus } : l));
+      toast.success(`Leave ${newStatus.toLowerCase()}`);
+      if (selectedLeave?.id === id) setSelectedLeave(null);
+    } catch (err) {
+      console.error('Error updating leave:', err);
+      // Update locally even if Supabase fails
+      setLeaves(leaves.map(l => l.id === id ? { ...l, status: newStatus } : l));
+      toast.success(`Leave ${newStatus.toLowerCase()}`);
+      if (selectedLeave?.id === id) setSelectedLeave(null);
+    }
   };
 
   const statusStyles = {

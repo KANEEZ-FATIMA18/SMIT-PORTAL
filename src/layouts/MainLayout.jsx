@@ -13,7 +13,7 @@ export default function MainLayout() {
 
       {/* Footer */}
       <footer className="smit-footer-gradient text-white">
-        <div className="container mx-auto px-6 py-16">
+        <div className="max-w-7xl mx-auto px-6 py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
             <div>
               <div className="mb-4">
@@ -36,34 +36,25 @@ export default function MainLayout() {
               </div>
             </div>
             <div>
-              <h4 className="font-display font-bold text-lg mb-6 text-white">Quick Links</h4>
+              <h4 className="font-display font-bold text-lg mb-6 text-white">Navigation</h4>
               <ul className="space-y-3 text-sm text-gray-400">
-                {['Home', 'Courses', 'Apply Now', 'Download ID Card', 'Check Results'].map(link => (
-                  <li key={link}><Link to="/" className="hover:text-smit-blue transition-colors">{link}</Link></li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-display font-bold text-lg mb-6 text-white">Our Courses</h4>
-              <ul className="space-y-3 text-sm text-gray-400">
-                {['Flutter App Development', 'AI & Chatbot', 'Python Programming', 'CCTV Camera Installation', 'Graphic Designing'].map(link => (
-                  <li key={link}><Link to="/courses" className="hover:text-smit-blue transition-colors">{link}</Link></li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-display font-bold text-lg mb-6 text-white">Resources</h4>
-              <ul className="space-y-3 text-sm text-gray-400">
+                <li><Link to="/" className="hover:text-smit-blue transition-colors">Home</Link></li>
+                <li><Link to="/courses" className="hover:text-smit-blue transition-colors">All Courses</Link></li>
+                <li><Link to="/login" className="hover:text-smit-blue transition-colors">Student Portal</Link></li>
                 <li><Link to="/login" className="hover:text-smit-blue transition-colors font-semibold">Admin Portal</Link></li>
-                {['FAQ', 'Privacy Policy', 'Contact Us', 'Terms of Service'].map(link => (
-                  <li key={link}><a href="#" className="hover:text-smit-blue transition-colors">{link}</a></li>
-                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-display font-bold text-lg mb-6 text-white">Saylani Welfare</h4>
+              <ul className="space-y-3 text-sm text-gray-400 font-medium">
+                <li><a href="https://www.saylaniwelfare.com" target="_blank" rel="noreferrer" className="hover:text-smit-blue transition-colors">Official Website</a></li>
+                <li><a href="#" className="hover:text-smit-blue transition-colors">Contact Us</a></li>
               </ul>
             </div>
           </div>
         </div>
         <div className="border-t border-white/10">
-          <div className="container mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between text-sm text-gray-500">
+          <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between text-sm text-gray-500">
             <span>&copy; 2003-{new Date().getFullYear()} <span className="text-smit-blue font-semibold">Saylani Mass IT Training</span>. All rights reserved.</span>
             <div className="flex gap-6 mt-3 md:mt-0">
               <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
