@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { setUser } from '../store/slices/authSlice';
-import { Loader2, Eye, EyeOff, ShieldCheck, User, Mail, CreditCard, Hash } from 'lucide-react';
+import { Loader2, Eye, EyeOff, ShieldCheck, User, Mail, CreditCard, Hash, Sparkles } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import toast from 'react-hot-toast';
 
@@ -24,7 +24,6 @@ export default function AuthPage() {
 
   const handleToggleMode = (isAdmin) => {
     setIsAdminMode(isAdmin);
-    // Reset form when switching roles
     setFormData({ name: '', email: '', cnic: '', rollNumber: '', password: '' });
   };
 
@@ -35,7 +34,6 @@ export default function AuthPage() {
     try {
       if (activeTab === 'signup') {
         if (isAdminMode) {
-          // --- ADMIN SIGNUP (Dev convenience) ---
           const { data, error } = await supabase.auth.signUp({
             email: formData.email,
             password: formData.password,
@@ -46,8 +44,6 @@ export default function AuthPage() {
           toast.success('Admin account created!');
           navigate('/admin/dashboard');
         } else {
-          // --- STUDENT SIGNUP ---
-          // 1. Verify against students list
           const { data: validStudent, error: checkError } = await supabase
             .from('students').select('*')
             .eq('cnic', formData.cnic).eq('rollNumber', formData.rollNumber).maybeSingle();
@@ -58,27 +54,25 @@ export default function AuthPage() {
             return;
           }
 
-          // 2. Real Auth Signup
           const dummyEmail = `${formData.rollNumber.toLowerCase()}@smit.edu.pk`;
           const { data, error } = await supabase.auth.signUp({
             email: dummyEmail,
             password: formData.password,
-            options: { 
-              data: { 
-                role: 'STUDENT', 
-                name: validStudent.name, 
-                cnic: validStudent.cnic, 
-                rollNumber: validStudent.rollNumber 
-              } 
+            options: {
+              data: {
+                role: 'STUDENT',
+                name: validStudent.name,
+                cnic: validStudent.cnic,
+                rollNumber: validStudent.rollNumber
+              }
             }
           });
           if (error) throw error;
-          dispatch(setUser({ user: { id: data.user.id, role: 'STUDENT', name: validStudent.name }, session: data.session }));
+          dispatch(setUser({ user: { id: data.user.id, role: 'STUDENT', name: validStudent.name, cnic: validStudent.cnic, rollNumber: validStudent.rollNumber }, session: data.session }));
           toast.success('Account created!');
           navigate('/student/dashboard');
         }
       } else {
-        // --- LOGIN ---
         let loginEmail = isAdminMode ? formData.email : `${formData.rollNumber.toLowerCase()}@smit.edu.pk`;
 
         const { data, error } = await supabase.auth.signInWithPassword({
@@ -108,7 +102,6 @@ export default function AuthPage() {
       }
     } catch (err) {
       if (err.message.includes('fetch')) {
-        // Mock Bypass
         const role = isAdminMode ? 'ADMIN' : 'STUDENT';
         dispatch(setUser({ user: { id: 'mock', role, name: isAdminMode ? 'Admin (Mock)' : 'Student (Mock)' }, session: 'mock' }));
         toast.success(`${role} Logged in (Local Mode)`);
@@ -121,85 +114,96 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center p-6 bg-[#F7F8FC]">
+    <div className="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-smit-blue/5 via-white to-smit-green/5">
       <div className="w-full max-w-md">
-        <div className="text-center mb-10">
-          <div className="font-display font-black text-4xl text-smit-blue tracking-tight mb-2">SM<span className="text-smit-green">i</span>T</div>
-          <p className="text-xs uppercase tracking-[0.3em] text-gray-400 font-bold">Connect Portal</p>
+        {/* Logo */}
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-smit-blue to-smit-blue-dark rounded-2xl shadow-xl shadow-blue-500/25 mb-4">
+            <span className="font-display font-black text-3xl text-white">S</span>
+          </div>
+          <div className="font-display font-black text-3xl text-smit-blue tracking-tight">
+            SM<span className="text-smit-green">i</span>T
+          </div>
+          <p className="text-xs uppercase tracking-widest text-gray-400 font-bold mt-1">Connect Portal</p>
         </div>
 
-        <div className="bg-white border border-gray-200 rounded-2xl shadow-xl overflow-hidden transition-all duration-300">
+        {/* Auth Card */}
+        <div className="bg-white border border-gray-200 rounded-3xl shadow-xl overflow-hidden">
           {/* Role Switcher */}
-          <div className="flex border-b border-gray-100 p-1 bg-gray-50/50">
-            <button onClick={() => handleToggleMode(false)} className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-xs font-bold transition-all ${!isAdminMode ? 'bg-white text-smit-blue shadow-sm' : 'text-gray-400'}`}>
-              <User size={14} /> Student
+          <div className="flex border-b border-gray-100 p-2 bg-gray-50">
+            <button onClick={() => handleToggleMode(false)} className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold transition-all ${!isAdminMode ? 'bg-white text-smit-blue shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}>
+              <User size={16} /> Student
             </button>
-            <button onClick={() => handleToggleMode(true)} className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-xs font-bold transition-all ${isAdminMode ? 'bg-smit-navy text-white shadow-md' : 'text-gray-400'}`}>
-              <ShieldCheck size={14} /> Admin
+            <button onClick={() => handleToggleMode(true)} className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold transition-all ${isAdminMode ? 'bg-smit-navy text-white shadow-md' : 'text-gray-400 hover:text-gray-600'}`}>
+              <ShieldCheck size={16} /> Admin
             </button>
           </div>
 
           {/* Action Tabs */}
-          <div className="flex bg-white border-b border-gray-100 shadow-sm">
-            <button onClick={() => setActiveTab('login')} className={`flex-1 py-4 text-xs font-bold uppercase tracking-widest transition-all border-b-2 ${activeTab === 'login' ? 'border-smit-blue text-smit-blue' : 'border-transparent text-gray-400'}`}>Login</button>
-            <button onClick={() => setActiveTab('signup')} className={`flex-1 py-4 text-xs font-bold uppercase tracking-widest transition-all border-b-2 ${activeTab === 'signup' ? 'border-smit-blue text-smit-blue' : 'border-transparent text-gray-400'}`}>Create Account</button>
+          <div className="flex bg-white border-b border-gray-100">
+            <button onClick={() => setActiveTab('login')} className={`flex-1 py-4 text-xs font-bold uppercase tracking-widest transition-all border-b-2 ${activeTab === 'login' ? 'border-smit-blue text-smit-blue' : 'border-transparent text-gray-400 hover:text-gray-600'}`}>Login</button>
+            <button onClick={() => setActiveTab('signup')} className={`flex-1 py-4 text-xs font-bold uppercase tracking-widest transition-all border-b-2 ${activeTab === 'signup' ? 'border-smit-blue text-smit-blue' : 'border-transparent text-gray-400 hover:text-gray-600'}`}>Create Account</button>
           </div>
 
           <div className="p-8">
             <form onSubmit={handleSubmit} className="space-y-5">
               {isAdminMode ? (
-                // --- ADMIN FIELDS ---
                 <>
                   {activeTab === 'signup' && (
                     <div>
-                      <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest block mb-2">Full Name</label>
-                      <input required type="text" placeholder="Admin Name" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} className="input-field" />
+                      <label className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-2">Full Name</label>
+                      <input required type="text" placeholder="Admin Name" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} className="input-field rounded-xl" />
                     </div>
                   )}
                   <div>
-                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest block mb-2">Email Address</label>
+                    <label className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-2">Email Address</label>
                     <div className="relative">
-                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
-                      <input required type="email" placeholder="admin@smit.edu.pk" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className="input-field pl-12" />
+                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+                      <input required type="email" placeholder="admin@smit.edu.pk" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className="input-field pl-12 rounded-xl" />
                     </div>
                   </div>
                 </>
               ) : (
-                // --- STUDENT FIELDS ---
                 <>
                   <div>
-                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest block mb-2">CNIC Number</label>
+                    <label className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-2">CNIC Number</label>
                     <div className="relative">
-                      <CreditCard className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
-                      <input required type="text" placeholder="13-digit CNIC" value={formData.cnic} onChange={e => setFormData({...formData, cnic: e.target.value})} className="input-field pl-12" />
+                      <CreditCard className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+                      <input required type="text" placeholder="13-digit CNIC" value={formData.cnic} onChange={e => setFormData({...formData, cnic: e.target.value})} className="input-field pl-12 rounded-xl" />
                     </div>
                   </div>
                   <div>
-                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest block mb-2">Roll Number</label>
+                    <label className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-2">Roll Number</label>
                     <div className="relative">
-                      <Hash className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
-                      <input required type="text" placeholder="e.g. WM-12345" value={formData.rollNumber} onChange={e => setFormData({...formData, rollNumber: e.target.value})} className="input-field pl-12" />
+                      <Hash className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+                      <input required type="text" placeholder="e.g. WM-12345" value={formData.rollNumber} onChange={e => setFormData({...formData, rollNumber: e.target.value})} className="input-field pl-12 rounded-xl" />
                     </div>
                   </div>
                 </>
               )}
 
               <div>
-                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest block mb-2">Password</label>
+                <label className="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-2">Password</label>
                 <div className="relative">
-                  <input required type={showPassword ? 'text' : 'password'} placeholder="••••••••" value={formData.password} onChange={e => setFormData({...formData, password: e.target.value})} className="input-field pr-12" />
+                  <input required type={showPassword ? 'text' : 'password'} placeholder="••••••••" value={formData.password} onChange={e => setFormData({...formData, password: e.target.value})} className="input-field pr-12 rounded-xl" />
                   <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
               </div>
 
-              <button disabled={isLoading} className={`w-full py-4 rounded-xl text-sm font-bold shadow-lg transition-all flex items-center justify-center gap-2 ${isAdminMode ? 'bg-smit-navy text-white hover:bg-black' : 'btn-smit'}`}>
-                {isLoading ? <Loader2 className="animate-spin" /> : (activeTab === 'login' ? 'SIGN IN' : 'CREATE ACCOUNT')}
+              <button disabled={isLoading} className={`w-full py-4 rounded-xl text-sm font-bold shadow-lg transition-all flex items-center justify-center gap-2 ${isAdminMode ? 'bg-gradient-to-r from-smit-navy to-smit-dark text-white hover:shadow-smit-navy/30' : 'bg-gradient-to-r from-smit-blue to-smit-blue-dark text-white hover:shadow-blue-500/30'}`}>
+                {isLoading ? <Loader2 className="animate-spin" /> : <Sparkles size={18} />}
+                {isLoading ? 'Please wait...' : (activeTab === 'login' ? 'SIGN IN' : 'CREATE ACCOUNT')}
               </button>
             </form>
           </div>
         </div>
+
+        {/* Footer */}
+        <p className="text-center text-xs text-gray-400 mt-6">
+          © 2026 Saylani Mass IT Training. All rights reserved.
+        </p>
       </div>
     </div>
   );

@@ -1,76 +1,92 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @import "tailwindcss";
 @plugin "tailwindcss-animate";
 
 @theme {
-  /* Exact SMIT brand colors extracted from screenshots */
-  --color-smit-blue: #0073B7;
-  --color-smit-blue-dark: #005A8E;
-  --color-smit-blue-light: #E8F4FD;
+  /* Saylani SMIT Official Brand Colors - Exact Match */
+  --color-smit-blue: #0066B3;
+  --color-smit-blue-dark: #004D87;
+  --color-smit-blue-light: #E6F0FA;
+  --color-smit-blue-lighter: #F0F7FF;
   --color-smit-green: #5B9A42;
   --color-smit-green-light: #EDF7E8;
   --color-smit-navy: #1B3A5F;
-  --color-smit-dark: #0C2340;
+  --color-smit-dark: #0A1628;
   --color-smit-red: #E31E24;
   --color-smit-orange: #F59E0B;
+  --color-smit-yellow: #FFC107;
   --color-smit-teal: #0D9488;
+  --color-smit-gray: #F5F7FA;
+  --color-smit-gray-dark: #6B7280;
 
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-display: 'Poppins', sans-serif;
 }
 
 @layer base {
   body {
-    background-color: #F7F8FC;
-    color: #4B5563;
+    background-color: #FFFFFF;
+    color: #374151;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     color: #111827;
     font-weight: 700;
+    letter-spacing: -0.025em;
   }
 }
 
 @layer utilities {
-  /* Exact SMIT gradients from screenshots */
+  /* Saylani SMIT Official Gradients */
   .smit-gradient-header {
-    background: linear-gradient(135deg, #0073B7 0%, #005A8E 50%, #0C2340 100%);
+    background: linear-gradient(135deg, #0066B3 0%, #004D87 50%, #1B3A5F 100%);
   }
 
   .smit-stats-gradient {
-    background: linear-gradient(90deg, #0073B7 0%, #0D9488 50%, #0073B7 100%);
+    background: linear-gradient(90deg, #0066B3 0%, #0D9488 50%, #0066B3 100%);
   }
 
   .smit-footer-gradient {
-    background: linear-gradient(180deg, #0C2340 0%, #081B2E 100%);
+    background: linear-gradient(180deg, #1B3A5F 0%, #0A1628 100%);
   }
 
   .smit-cta-gradient {
-    background: linear-gradient(135deg, #1E40AF 0%, #2563EB 50%, #3B82F6 100%);
+    background: linear-gradient(135deg, #0066B3 0%, #004D87 100%);
   }
 
   .smit-vision-gradient {
-    background: linear-gradient(135deg, #0C2340 0%, #1B3A5F 50%, #0C2340 100%);
+    background: linear-gradient(135deg, #1B3A5F 0%, #0066B3 100%);
   }
 
+  .smit-blue-glow {
+    text-shadow: 0 0 40px rgba(0, 102, 179, 0.3);
+  }
+
+  .smit-green-glow {
+    text-shadow: 0 0 40px rgba(91, 154, 66, 0.3);
+  }
+
+  /* Saylani SMIT Button Styles */
   .btn-smit {
-    @apply bg-smit-blue text-white font-semibold rounded-lg shadow-md hover:bg-smit-blue-dark transition-all duration-200 cursor-pointer;
+    @apply bg-smit-blue text-white font-semibold rounded-lg shadow-md hover:bg-smit-blue-dark transition-all duration-300 cursor-pointer;
   }
 
   .btn-smit-outline {
-    @apply bg-white text-gray-700 border-2 border-gray-300 font-semibold rounded-lg hover:border-smit-blue hover:text-smit-blue transition-all duration-200 cursor-pointer;
+    @apply bg-white text-smit-blue border-2 border-smit-blue font-semibold rounded-lg hover:bg-smit-blue hover:text-white transition-all duration-300 cursor-pointer;
   }
 
   .btn-smit-green {
     @apply bg-smit-green text-white font-bold rounded-lg hover:opacity-90 transition-all cursor-pointer;
   }
 
+  /* Saylani SMIT Input Styles */
   .input-field {
-    @apply w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-smit-blue/20 focus:border-smit-blue transition-all bg-white h-11;
+    @apply w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-smit-blue/30 focus:border-smit-blue transition-all bg-white h-11;
   }
 
   .input-field-icon-left {
@@ -81,347 +97,32 @@
     @apply pl-12 pr-12;
   }
 
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
-  .input-field-icon-left {
-    @apply pl-12;
-  }
-
-  .input-field-icon-both {
-    @apply pl-12 pr-12;
-  }
-
+  /* Saylani SMIT Card Styles */
   .card {
-    @apply bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-300;
+    @apply bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-lg transition-all duration-300;
   }
 
+  /* Saylani SMIT Section Label */
   .section-label {
     @apply inline-block bg-smit-blue text-white text-xs font-bold uppercase tracking-widest px-5 py-2 rounded-full;
+  }
+
+  /* Saylani SMIT Container */
+  .smit-container {
+    @apply max-w-7xl mx-auto px-6;
+  }
+
+  /* Saylani SMIT Section Spacing */
+  .smit-section {
+    @apply py-16 md:py-24;
+  }
+
+  /* Saylani SMIT Heading Styles */
+  .smit-heading {
+    @apply text-3xl md:text-4xl lg:text-5xl font-display font-bold text-gray-900 leading-tight;
+  }
+
+  .smit-subheading {
+    @apply text-lg md:text-xl text-gray-600 leading-relaxed;
   }
 }

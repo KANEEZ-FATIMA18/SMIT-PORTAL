@@ -1,4 +1,4 @@
-import { X, Search, Loader2, Filter, MapPin, Clock } from 'lucide-react';
+import { X, Search, Loader2, Filter, MapPin, Clock, Star, ArrowRight } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -54,7 +54,7 @@ export default function Courses() {
 
     try {
       const applicationData = {
-        student_id: null, // Student hasn't signed up yet - will be linked after admin approval
+        student_id: null,
         student_name: appFormData.fullName,
         student_email: appFormData.email,
         student_phone: appFormData.phone,
@@ -103,69 +103,72 @@ export default function Courses() {
 
   return (
     <div>
-      {/* Teal Gradient Header */}
-      <div className="smit-gradient-header py-12 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center gap-2 text-white/60 text-sm mb-3">
+      {/* Modern Header */}
+      <div className="relative bg-gradient-to-br from-smit-blue via-smit-blue-dark to-smit-navy py-16 px-6 overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center opacity-10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-smit-navy/80 to-transparent" />
+        
+        <div className="max-w-7xl mx-auto relative">
+          <div className="flex items-center gap-2 text-white/60 text-sm mb-4">
             <Link to="/" className="hover:text-white transition-colors">🏠</Link>
             <span>/</span>
             <span className="text-white font-medium">Courses</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-display font-bold text-white">Explore Our Courses</h1>
-          <p className="text-white/70 mt-2">Discover world-class IT training programs designed to transform your career</p>
+          <h1 className="text-4xl md:text-5xl font-display font-black text-white mb-4">Explore Our Courses</h1>
+          <p className="text-white/70 text-lg max-w-2xl">Discover world-class IT training programs designed to transform your career</p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-10">
+      <div className="max-w-7xl mx-auto px-6 py-12">
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Left Sidebar */}
-          <aside className="w-full lg:w-72 shrink-0 space-y-6">
-            <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
-              <div className="flex items-center gap-2 text-smit-blue font-display font-bold text-lg mb-4">
+          <aside className="w-full lg:w-80 shrink-0 space-y-6">
+            <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm sticky top-24">
+              <div className="flex items-center gap-2 text-smit-blue font-display font-bold text-lg mb-6">
                 <Filter size={18} />
                 Filters
               </div>
 
-              <div className="text-sm text-gray-500 mb-4">{filteredCourses.length} Courses Found</div>
+              <div className="text-sm text-gray-500 mb-6 font-medium">{filteredCourses.length} Courses Found</div>
 
               {/* Search */}
               <div className="mb-6">
-                <label className="text-sm font-semibold text-gray-700 mb-2 block">Search Courses</label>
+                <label className="text-sm font-semibold text-gray-700 mb-3 block">Search Courses</label>
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
                   <input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search by course name..."
-                    className="input-field pl-10 py-2.5 text-sm"
+                    className="input-field pl-11 py-3 text-sm rounded-xl"
                   />
                 </div>
               </div>
 
               {/* Category List */}
               <div>
-                <label className="text-sm font-semibold text-gray-700 mb-3 block">Course Categories</label>
-                <div className="space-y-1">
+                <label className="text-sm font-semibold text-gray-700 mb-4 block">Course Categories</label>
+                <div className="space-y-2">
                   <button
                     onClick={() => setActiveCategory('All Categories')}
-                    className={`w-full flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium text-left transition-colors ${
+                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-left transition-all ${
                       activeCategory === 'All Categories'
-                        ? 'bg-smit-blue text-white'
-                        : 'text-gray-600 hover:bg-gray-100'
+                        ? 'bg-gradient-to-r from-smit-blue to-smit-blue-dark text-white shadow-lg shadow-blue-500/25'
+                        : 'text-gray-600 hover:bg-gray-50'
                     }`}
                   >
-                    {activeCategory === 'All Categories' && <span>✦</span>}
+                    <span className="text-lg">🔥</span>
                     Admissions Open
                   </button>
                   {categories.filter(c => c !== 'All Categories').map((cat) => (
                     <button
                       key={cat}
                       onClick={() => setActiveCategory(cat)}
-                      className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                      className={`w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-all ${
                         activeCategory === cat
-                          ? 'bg-smit-blue text-white'
-                          : 'text-gray-600 hover:bg-gray-100'
+                          ? 'bg-gradient-to-r from-smit-blue to-smit-blue-dark text-white shadow-lg shadow-blue-500/25'
+                          : 'text-gray-600 hover:bg-gray-50'
                       }`}
                     >
                       {cat}
@@ -174,21 +177,13 @@ export default function Courses() {
                 </div>
               </div>
             </div>
-
-            {/* Quick Tip */}
-            <div className="bg-blue-50 border border-blue-100 rounded-xl p-5">
-              <h4 className="font-display font-bold text-sm text-blue-900 mb-2">💡 Quick Tip</h4>
-              <p className="text-xs text-blue-700 leading-relaxed">
-                Enable "Admissions Open" filter to see all available courses where applications are currently accepted.
-              </p>
-            </div>
           </aside>
 
           {/* Right Content */}
           <div className="flex-1">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="font-display font-bold text-xl text-gray-900">All Courses</h2>
-              <span className="text-sm text-gray-500">Showing {filteredCourses.length} of {courses.length} courses</span>
+            <div className="flex items-center justify-between mb-8">
+              <h2 className="font-display font-bold text-2xl text-gray-900">All Courses</h2>
+              <span className="text-sm text-gray-500 font-medium">Showing {filteredCourses.length} of {courses.length} courses</span>
             </div>
 
             {/* Cards Grid */}
@@ -197,41 +192,43 @@ export default function Courses() {
                 <div className="col-span-full py-20 flex justify-center"><Loader2 className="animate-spin text-smit-blue" size={40} /></div>
               ) : filteredCourses.length > 0 ? (
                 filteredCourses.map(course => (
-                  <div key={course.id} className="card overflow-hidden group flex flex-col h-full hover:shadow-xl transition-shadow">
-                    <div className="relative h-44 overflow-hidden bg-gray-100">
+                  <div key={course.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden group hover:shadow-2xl transition-all duration-500 flex flex-col h-full">
+                    <div className="relative h-48 overflow-hidden bg-gray-100">
                       {course.isOpen ? (
-                        <div className="absolute top-3 right-3 bg-orange-500 text-white text-[9px] font-bold uppercase tracking-wider py-1 px-2.5 rounded shadow z-10">
+                        <div className="absolute top-4 right-4 bg-gradient-to-r from-orange-500 to-red-500 text-white text-[10px] font-bold uppercase tracking-wider py-1.5 px-3 rounded-full shadow-lg z-10 animate-pulse">
                           Admissions Open
                         </div>
                       ) : (
-                        <div className="absolute top-3 right-3 bg-gray-600 text-white text-[9px] font-bold uppercase tracking-wider py-1 px-2.5 rounded shadow z-10">
+                        <div className="absolute top-4 right-4 bg-gray-600 text-white text-[10px] font-bold uppercase tracking-wider py-1.5 px-3 rounded-full shadow z-10">
                           Closed
                         </div>
                       )}
                       <img
                         src={course.image_url || 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80'}
                         alt={course.title}
-                        className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${!course.isOpen ? 'grayscale opacity-70' : ''}`}
+                        className={`w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ${!course.isOpen ? 'grayscale opacity-70' : ''}`}
                       />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                     </div>
-                    <div className="p-5 flex flex-col flex-grow">
-                      <h3 className="font-display font-bold text-base text-gray-900 mb-1.5 leading-snug">
+                    <div className="p-6 flex flex-col flex-grow">
+                      <div className="text-[10px] font-black text-smit-blue uppercase tracking-widest mb-2">{course.category}</div>
+                      <h3 className="font-display font-bold text-lg text-gray-900 mb-3 leading-snug group-hover:text-smit-blue transition-colors">
                         {course.title}
                       </h3>
-                      <div className="flex items-center gap-3 text-xs text-gray-400 mb-3">
-                        <span className="flex items-center gap-1"><Clock size={12} /> {course.duration}</span>
-                        <span className="flex items-center gap-1"><MapPin size={12} /> {course.location || 'All Campuses'}</span>
+                      <div className="flex items-center gap-4 text-xs text-gray-400 mb-4">
+                        <span className="flex items-center gap-1.5"><Clock size={14} /> {course.duration}</span>
+                        <span className="flex items-center gap-1.5"><MapPin size={14} /> {course.location || 'All Campuses'}</span>
                       </div>
-                      <p className="text-gray-500 text-xs line-clamp-2 mb-5 leading-relaxed">
+                      <p className="text-gray-500 text-xs line-clamp-2 mb-6 leading-relaxed flex-grow">
                         {course.description}
                       </p>
                       <div className="mt-auto">
                         {course.isOpen ? (
-                          <button onClick={() => setSelectedCourse(course)} className="btn-smit w-full py-2.5 text-sm">
+                          <button onClick={() => setSelectedCourse(course)} className="w-full bg-gradient-to-r from-smit-blue to-smit-blue-dark text-white font-bold py-3.5 rounded-xl text-sm hover:shadow-lg hover:shadow-blue-500/30 transition-all">
                             Enroll Now
                           </button>
                         ) : (
-                          <button disabled className="w-full bg-gray-100 text-gray-400 font-semibold py-2.5 rounded-lg text-sm cursor-not-allowed">
+                          <button disabled className="w-full bg-gray-100 text-gray-400 font-semibold py-3.5 rounded-xl text-sm cursor-not-allowed">
                             Admissions Closed
                           </button>
                         )}
@@ -240,7 +237,7 @@ export default function Courses() {
                   </div>
                 ))
               ) : (
-                <div className="col-span-full py-16 text-center bg-gray-50 rounded-xl border border-dashed border-gray-300">
+                <div className="col-span-full py-16 text-center bg-gray-50 rounded-2xl border border-dashed border-gray-300">
                   <p className="font-bold text-gray-600 mb-1">No Courses Available</p>
                   <p className="text-gray-400 text-sm">Please check back later or try a different filter.</p>
                 </div>
@@ -253,15 +250,15 @@ export default function Courses() {
       {/* ====== ADMISSION FORM POPUP ====== */}
       {selectedCourse && (
         <div className="fixed inset-0 z-[100] flex items-start justify-center p-4 pt-10 overflow-y-auto">
-          <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setSelectedCourse(null)} />
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setSelectedCourse(null)} />
 
-          <div className="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl animate-in zoom-in-95 duration-200 my-10">
-            {/* Teal Header */}
-            <div className="smit-gradient-header rounded-t-2xl p-8 relative">
+          <div className="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl animate-in zoom-in-95 duration-200 my-10">
+            {/* Modern Header */}
+            <div className="bg-gradient-to-r from-smit-blue to-smit-blue-dark rounded-t-3xl p-8 relative">
               <button onClick={() => setSelectedCourse(null)} className="absolute top-4 right-4 text-white/70 hover:text-white transition bg-white/10 p-2 rounded-full">
                 <X size={20} />
               </button>
-              <div className="flex items-center gap-2 text-white/60 text-sm mb-2">
+              <div className="flex items-center gap-2 text-white/60 text-sm mb-3">
                 <span>🏠</span> / <span className="text-white">Enroll Now</span>
               </div>
               <h2 className="text-2xl md:text-3xl font-display font-bold text-white">Registration Form</h2>
@@ -273,27 +270,27 @@ export default function Courses() {
             <form onSubmit={handleApply} className="p-8 space-y-8">
               {/* Section: Location & Course Details */}
               <div>
-                <h3 className="font-display font-bold text-lg text-smit-blue flex items-center gap-2 mb-5">
-                  <span className="w-7 h-7 bg-smit-blue text-white rounded-full flex items-center justify-center text-sm">1</span>
+                <h3 className="font-display font-bold text-lg text-smit-blue flex items-center gap-3 mb-6">
+                  <span className="w-8 h-8 bg-gradient-to-br from-smit-blue to-smit-blue-dark text-white rounded-xl flex items-center justify-center text-sm shadow-lg">1</span>
                   Location & Course Details
                 </h3>
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="text-sm font-semibold text-gray-700 block mb-1.5">Select Country *</label>
+                    <label className="text-sm font-semibold text-gray-700 block mb-2">Select Country *</label>
                     <select
                       value={appFormData.country}
                       onChange={e => setAppFormData({ ...appFormData, country: e.target.value })}
-                      className="input-field"
+                      className="input-field rounded-xl"
                     >
                       <option>Pakistan</option>
                     </select>
                   </div>
                   <div>
-                    <label className="text-sm font-semibold text-gray-700 block mb-1.5">Select City *</label>
+                    <label className="text-sm font-semibold text-gray-700 block mb-2">Select City *</label>
                     <select
                       value={appFormData.city}
                       onChange={e => setAppFormData({ ...appFormData, city: e.target.value })}
-                      className="input-field"
+                      className="input-field rounded-xl"
                     >
                       <option>Karachi</option>
                       <option>Lahore</option>
@@ -301,15 +298,15 @@ export default function Courses() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-sm font-semibold text-gray-700 block mb-1.5">Select Course *</label>
-                    <input type="text" className="input-field bg-gray-50" value={selectedCourse.title} readOnly />
+                    <label className="text-sm font-semibold text-gray-700 block mb-2">Select Course *</label>
+                    <input type="text" className="input-field bg-gray-50 rounded-xl" value={selectedCourse.title} readOnly />
                   </div>
                   <div>
-                    <label className="text-sm font-semibold text-gray-700 block mb-1.5">Select Campus</label>
+                    <label className="text-sm font-semibold text-gray-700 block mb-2">Select Campus</label>
                     <select
                       value={appFormData.campus}
                       onChange={e => setAppFormData({ ...appFormData, campus: e.target.value })}
-                      className="input-field"
+                      className="input-field rounded-xl"
                     >
                       <option>Gulshan Campus</option>
                       <option>Bahadurabad Campus</option>
@@ -321,73 +318,73 @@ export default function Courses() {
 
               {/* Section: Personal Information */}
               <div>
-                <h3 className="font-display font-bold text-lg text-smit-blue flex items-center gap-2 mb-5">
-                  <span className="w-7 h-7 bg-smit-blue text-white rounded-full flex items-center justify-center text-sm">2</span>
+                <h3 className="font-display font-bold text-lg text-smit-blue flex items-center gap-3 mb-6">
+                  <span className="w-8 h-8 bg-gradient-to-br from-smit-blue to-smit-blue-dark text-white rounded-xl flex items-center justify-center text-sm shadow-lg">2</span>
                   Personal Information
                 </h3>
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="text-sm font-semibold text-gray-700 block mb-1.5">Full Name *</label>
+                    <label className="text-sm font-semibold text-gray-700 block mb-2">Full Name *</label>
                     <input
                       required
                       type="text"
                       value={appFormData.fullName}
                       onChange={e => setAppFormData({ ...appFormData, fullName: e.target.value })}
-                      className="input-field"
+                      className="input-field rounded-xl"
                       placeholder="Enter your full name"
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-semibold text-gray-700 block mb-1.5">Father Name *</label>
+                    <label className="text-sm font-semibold text-gray-700 block mb-2">Father Name *</label>
                     <input
                       required
                       type="text"
                       value={appFormData.fatherName}
                       onChange={e => setAppFormData({ ...appFormData, fatherName: e.target.value })}
-                      className="input-field"
+                      className="input-field rounded-xl"
                       placeholder="Enter father's name"
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-semibold text-gray-700 block mb-1.5">Email *</label>
+                    <label className="text-sm font-semibold text-gray-700 block mb-2">Email *</label>
                     <input
                       required
                       type="email"
                       value={appFormData.email}
                       onChange={e => setAppFormData({ ...appFormData, email: e.target.value })}
-                      className="input-field"
+                      className="input-field rounded-xl"
                       placeholder="your@email.com"
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-semibold text-gray-700 block mb-1.5">Phone *</label>
+                    <label className="text-sm font-semibold text-gray-700 block mb-2">Phone *</label>
                     <input
                       required
                       type="text"
                       value={appFormData.phone}
                       onChange={e => setAppFormData({ ...appFormData, phone: e.target.value })}
-                      className="input-field"
+                      className="input-field rounded-xl"
                       placeholder="0300-0000000"
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-semibold text-gray-700 block mb-1.5">CNIC / B-Form Number *</label>
+                    <label className="text-sm font-semibold text-gray-700 block mb-2">CNIC / B-Form Number *</label>
                     <input
                       required
                       type="text"
                       value={appFormData.cnic}
                       onChange={e => setAppFormData({ ...appFormData, cnic: e.target.value })}
-                      className="input-field"
+                      className="input-field rounded-xl"
                       placeholder="00000-0000000-0"
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-semibold text-gray-700 block mb-1.5">Date of Birth</label>
+                    <label className="text-sm font-semibold text-gray-700 block mb-2">Date of Birth</label>
                     <input
                       type="date"
                       value={appFormData.dateOfBirth}
                       onChange={e => setAppFormData({ ...appFormData, dateOfBirth: e.target.value })}
-                      className="input-field"
+                      className="input-field rounded-xl"
                     />
                   </div>
                 </div>
@@ -395,17 +392,17 @@ export default function Courses() {
 
               {/* Section: Education */}
               <div>
-                <h3 className="font-display font-bold text-lg text-smit-blue flex items-center gap-2 mb-5">
-                  <span className="w-7 h-7 bg-smit-blue text-white rounded-full flex items-center justify-center text-sm">3</span>
+                <h3 className="font-display font-bold text-lg text-smit-blue flex items-center gap-3 mb-6">
+                  <span className="w-8 h-8 bg-gradient-to-br from-smit-blue to-smit-blue-dark text-white rounded-xl flex items-center justify-center text-sm shadow-lg">3</span>
                   Education & Technical Details
                 </h3>
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="text-sm font-semibold text-gray-700 block mb-1.5">Highest Qualification *</label>
+                    <label className="text-sm font-semibold text-gray-700 block mb-2">Highest Qualification *</label>
                     <select
                       value={appFormData.qualification}
                       onChange={e => setAppFormData({ ...appFormData, qualification: e.target.value })}
-                      className="input-field"
+                      className="input-field rounded-xl"
                     >
                       <option>Matric</option>
                       <option>Intermediate</option>
@@ -414,11 +411,11 @@ export default function Courses() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-sm font-semibold text-gray-700 block mb-1.5">Computer Proficiency *</label>
+                    <label className="text-sm font-semibold text-gray-700 block mb-2">Computer Proficiency *</label>
                     <select
                       value={appFormData.computerProficiency}
                       onChange={e => setAppFormData({ ...appFormData, computerProficiency: e.target.value })}
-                      className="input-field"
+                      className="input-field rounded-xl"
                     >
                       <option>Beginner</option>
                       <option>Intermediate</option>
@@ -429,7 +426,7 @@ export default function Courses() {
               </div>
 
               {/* Terms */}
-              <div className="bg-gray-50 border border-gray-200 rounded-xl p-5 space-y-3">
+              <div className="bg-gray-50 border border-gray-200 rounded-2xl p-6 space-y-3">
                 <h4 className="font-display font-bold text-sm text-gray-800">Terms and Conditions</h4>
                 <label className="flex items-start gap-3 text-sm text-gray-600">
                   <input
@@ -437,17 +434,17 @@ export default function Courses() {
                     required
                     checked={appFormData.termsAccepted}
                     onChange={e => setAppFormData({ ...appFormData, termsAccepted: e.target.checked })}
-                    className="mt-1 accent-smit-blue"
+                    className="mt-1 accent-smit-blue w-5 h-5"
                   />
                   I hereby solemnly declare that all information provided is true and accurate to the best of my knowledge.
                 </label>
               </div>
 
-              <div className="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-4">
-                <button type="button" onClick={() => setSelectedCourse(null)} className="px-6 py-3 rounded-lg font-semibold text-gray-500 hover:bg-gray-100 transition-colors">
+              <div className="flex flex-col-reverse sm:flex-row justify-end gap-4 pt-4">
+                <button type="button" onClick={() => setSelectedCourse(null)} className="px-8 py-3.5 rounded-xl font-semibold text-gray-500 hover:bg-gray-100 transition-colors">
                   Cancel
                 </button>
-                <button type="submit" disabled={isSubmitting} className="btn-smit px-10 py-3 text-base flex items-center justify-center gap-2">
+                <button type="submit" disabled={isSubmitting} className="bg-gradient-to-r from-smit-blue to-smit-blue-dark text-white px-10 py-3.5 rounded-xl text-base font-bold flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-blue-500/30 transition-all">
                   {isSubmitting ? <Loader2 size={20} className="animate-spin" /> : 'Submit Application'}
                 </button>
               </div>

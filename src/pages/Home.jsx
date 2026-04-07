@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles, CheckCircle, Monitor, TrendingUp, DollarSign, Rocket, Award, Handshake, Play, ExternalLink, Loader2 } from 'lucide-react';
+import { ArrowRight, Sparkles, CheckCircle, Monitor, TrendingUp, DollarSign, Rocket, Award, Handshake, Play, ExternalLink, Loader2, Users, GraduationCap, Globe, Star, BookOpen, FileText, ShieldCheck } from 'lucide-react';
 import { supabase } from '../lib/supabase';
-import { useEffect } from 'react';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState('Admissions Open');
@@ -23,79 +22,126 @@ export default function Home() {
   const filteredCourses = courses.filter(c => activeTab === 'Admissions Open' ? c.isOpen : c.category === activeTab);
 
   const features = [
-    { icon: Monitor, title: 'Hands-On Training', sub: 'Real World Projects' },
-    { icon: TrendingUp, title: '70% Success Rate', sub: 'Freelancing & Employment' },
-    { icon: DollarSign, title: 'Affordable Education', sub: 'For Every Student' },
-    { icon: Rocket, title: '100+ Startups', sub: 'Launched Globally' },
-    { icon: Award, title: 'Global Recognition', sub: 'Certified by Tech Giants' },
-    { icon: Handshake, title: "Largest Platform", sub: 'Pakistan\'s IT Growth' },
+    { icon: Monitor, title: 'Student Admissions', sub: 'Apply for courses online', color: 'from-blue-500 to-blue-600' },
+    { icon: BookOpen, title: 'Course Listings', sub: 'Browse available programs', color: 'from-green-500 to-green-600' },
+    { icon: FileText, title: 'Leave Management', sub: 'Submit & track requests', color: 'from-purple-500 to-purple-600' },
+    { icon: ShieldCheck, title: 'Role-Based Access', sub: 'Student & Admin portals', color: 'from-orange-500 to-orange-600' },
+    { icon: Award, title: 'Excel Upload', sub: 'Bulk student management', color: 'from-teal-500 to-teal-600' },
+    { icon: Handshake, title: 'Application Review', sub: 'Admin approval system', color: 'from-pink-500 to-pink-600' },
+  ];
+
+  const socialPosts = [
+    {
+      id: 1,
+      image: 'https://media.licdn.com/dms/image/v2/D4D22AQHEtaZVwWp28w/feedshare-shrink_800/B4DZj8ZAZNH0Ag-/0/1756581077133?e=2147483647&v=beta&t=qMbEdtEspHUBGvrMPfwNtpSrNsBfaL7iEbG2k2kcF_o',
+      title: 'SMIT Entrance Exam 2026 - Registrations Open',
+      content: 'Are you ready to step into the future of IT? Apply online for the SMIT Entrance Exam 2026 and secure your spot in Pakistan\'s largest free IT training program. Visit www.saylanimit.com to register now!',
+      likes: '2.4K',
+      comments: '142',
+      platform: 'Facebook'
+    },
+    {
+      id: 2,
+      image: 'https://media.licdn.com/dms/image/v2/D4D22AQGM0iwE9PWbPA/feedshare-shrink_800/feedshare-shrink_800/0/1732281902954?e=2147483647&v=beta&t=5-Hzqyzqlr9Y5hrXTTq87Ci0syIxmqZcAX3RCqukGjM',
+      title: 'New Batch Registration - Web & Mobile App Development',
+      content: 'Alhamdulillah! SMIT has successfully completed registration for the new Batch of Web and Mobile App Development. Congratulations to all selected candidates! Orientation classes will begin soon.',
+      likes: '3.1K',
+      comments: '256',
+      platform: 'Facebook'
+    },
+    {
+      id: 3,
+      image: 'https://i.ytimg.com/vi/JOnC2yRKZ1E/hqdefault.jpg',
+      title: 'Student Success Stories - Building Pakistan\'s Tech Future',
+      content: 'Our students are now working at top tech companies worldwide and launching successful freelancing careers. Join SMIT and transform your life through IT education. Admissions are open for all campuses!',
+      likes: '1.8K',
+      comments: '98',
+      platform: 'Facebook'
+    },
   ];
 
   return (
     <div className="overflow-hidden">
       {/* ========== HERO SECTION ========== */}
-      <section className="relative bg-white pt-20 pb-24 md:pt-32 md:pb-40 overflow-hidden">
-        {/* Abstract Background Shapes */}
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-smit-blue/5 -skew-x-12 translate-x-1/4 -z-10" />
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-smit-green/5 rounded-full blur-3xl -z-10" />
+      <section className="relative bg-white pt-24 pb-20 md:pt-32 md:pb-32 overflow-hidden">
+        {/* Clean Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-green-50" />
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-blue-100/30 to-transparent" />
+        <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-green-100/30 rounded-full blur-3xl" />
 
-        <div className="max-w-7xl mx-auto px-6 relative">
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 bg-smit-blue/10 text-smit-blue px-5 py-2 rounded-full text-xs font-bold uppercase tracking-widest mb-8 animate-in fade-in slide-in-from-top-4 duration-700">
-              <Sparkles size={14} /> New Admissions are Open for 2026
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider mb-8 shadow-lg shadow-blue-500/25">
+              <Sparkles size={14} /> SMIT Connect Portal 2026
             </div>
-            
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-display font-black text-gray-900 leading-[1.05] tracking-tighter mb-8 shadow-sm">
-              Building Pakistan's<br />
-              <span className="text-smit-blue smit-blue-glow">Tech Future</span>
+
+            {/* Main Heading */}
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-display font-black text-gray-900 leading-[1.05] tracking-tight mb-8">
+              Student Admissions &<br />
+              <span className="bg-gradient-to-r from-smit-blue to-smit-green bg-clip-text text-transparent">Leave Management</span>
             </h1>
-            
-            <p className="text-gray-500 text-lg md:text-xl mb-12 max-w-2xl mx-auto font-medium leading-relaxed">
-              Changing Lives. Building Careers. Shaping the Future. Join the largest free IT training program in Pakistan and master high-demand tech skills.
+
+            {/* Subheading */}
+            <p className="text-gray-600 text-lg md:text-xl mb-12 max-w-2xl mx-auto font-medium leading-relaxed">
+              A web-based platform for managing student admissions, course listings, and leave requests with role-based access for Students and Admins.
             </p>
 
+            {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
-              <Link to="/login" className="btn-smit w-full sm:w-auto px-10 py-5 text-sm sm:text-base flex items-center justify-center gap-3 text-white font-bold tracking-widest uppercase shadow-2xl hover:shadow-smit-blue/40 hover:-translate-y-1 transition-all">
-                PORTAL LOGIN / SIGNUP <ArrowRight size={20} />
+              <Link to="/login" className="w-full sm:w-auto px-10 py-5 text-sm sm:text-base flex items-center justify-center gap-3 text-white font-bold tracking-wider uppercase shadow-2xl shadow-blue-500/30 hover:shadow-blue-500/50 hover:-translate-y-1 transition-all duration-300 bg-gradient-to-r from-smit-blue to-smit-blue-dark rounded-xl">
+                STUDENT LOGIN / SIGNUP <ArrowRight size={20} />
               </Link>
-              <Link to="/courses" className="btn-smit-outline w-full sm:w-auto px-10 py-5 text-sm sm:text-base flex items-center justify-center gap-3 font-bold tracking-widest uppercase bg-white/80 backdrop-blur-sm hover:bg-white active:scale-95 transition-all">
+              <Link to="/courses" className="w-full sm:w-auto px-10 py-5 text-sm sm:text-base flex items-center justify-center gap-3 font-bold tracking-wider uppercase bg-white text-smit-blue border-2 border-smit-blue rounded-xl hover:bg-smit-blue hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1">
                 BROWSE COURSES
               </Link>
             </div>
 
-            {/* Visual Social Proof / Thumbnails */}
+            {/* Feature Highlights */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto px-4 lg:px-0">
               {[
-                'https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
-                'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
-                'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
-                'https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'
-              ].map((src, i) => (
-                <div key={i} className="aspect-[4/3] rounded-3xl overflow-hidden shadow-xl border-4 border-white hover:scale-105 transition-all duration-500 cursor-pointer group relative">
-                  <img src={src} alt="Student" className="w-full h-full object-cover grayscale-[0.2] group-hover:grayscale-0 transition-all" />
-                  <div className="absolute inset-0 bg-smit-blue/10 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </div>
-              ))}
+                { icon: Users, label: 'Student Portal', desc: 'Apply & track' },
+                { icon: ShieldCheck, label: 'Admin Panel', desc: 'Manage all' },
+                { icon: FileText, label: 'Leave System', desc: 'Submit requests' },
+                { icon: BookOpen, label: 'Course Mgmt', desc: 'Add & edit' },
+              ].map((item, i) => {
+                const Icon = item.icon;
+                return (
+                  <div key={i} className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 group hover:-translate-y-1">
+                    <div className="w-12 h-12 bg-gradient-to-br from-smit-blue to-smit-blue-dark rounded-xl flex items-center justify-center text-white mx-auto mb-3 group-hover:scale-110 transition-transform">
+                      <Icon size={24} />
+                    </div>
+                    <div className="font-bold text-gray-900 text-sm">{item.label}</div>
+                    <div className="text-xs text-gray-500 mt-1">{item.desc}</div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
       {/* ========== STATS SECTION ========== */}
-      <section className="relative -mt-16 sm:-mt-24 z-20 px-6">
+      <section className="relative -mt-16 sm:-mt-20 z-20 px-6">
         <div className="container mx-auto max-w-6xl">
-          <div className="bg-white rounded-[2.5rem] p-10 md:p-16 shadow-2xl border border-gray-100 flex flex-col md:flex-row items-center justify-between gap-12 backdrop-blur-xl bg-white/95">
+          <div className="bg-white rounded-3xl p-10 md:p-16 shadow-2xl border border-gray-100 flex flex-col md:flex-row items-center justify-between gap-12">
             {[
-              { label: 'Students Trained', value: '1,000,000+' },
-              { label: 'Success Rate', value: '98%' },
-              { label: 'IT Courses', value: '40+' },
-              { label: 'Campuses', value: '25+' },
-            ].map((stat, i) => (
-              <div key={i} className="text-center group flex-1 w-full">
-                <div className="text-4xl md:text-5xl font-display font-black text-smit-blue mb-2 transition-transform group-hover:scale-110 tracking-tighter">{stat.value}</div>
-                <div className="text-[11px] font-bold text-gray-400 uppercase tracking-[0.3em]">{stat.label}</div>
-              </div>
-            ))}
+              { label: 'Total Courses', value: courses.length.toString() || '40+', icon: BookOpen },
+              { label: 'Registered Students', value: '1,240+', icon: Users },
+              { label: 'Pending Applications', value: '12', icon: FileText },
+              { label: 'Active Admins', value: '5+', icon: ShieldCheck },
+            ].map((stat, i) => {
+              const Icon = stat.icon;
+              return (
+                <div key={i} className="text-center group flex-1 w-full">
+                  <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center text-white mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg shadow-blue-500/25">
+                    <Icon size={28} />
+                  </div>
+                  <div className="text-4xl md:text-5xl font-display font-black bg-gradient-to-r from-smit-blue to-smit-green bg-clip-text text-transparent mb-2 tracking-tight">{stat.value}</div>
+                  <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">{stat.label}</div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -104,17 +150,18 @@ export default function Home() {
       <section className="bg-gray-50 pt-32 pb-24">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-20">
-            <span className="section-label mb-5">Core Features</span>
+            <span className="inline-block bg-smit-blue text-white text-xs font-bold uppercase tracking-widest px-5 py-2 rounded-full mb-5">System Features</span>
             <h2 className="text-3xl md:text-5xl font-display font-black text-gray-900 leading-tight">
-              Why Students Love <span className="text-smit-blue">SMIT Portal</span>
+              Complete <span className="bg-gradient-to-r from-smit-blue to-smit-green bg-clip-text text-transparent">Management System</span>
             </h2>
+            <p className="text-gray-600 mt-4 text-lg">Everything you need to manage admissions, courses, and leave requests efficiently.</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
             {features.map((f, i) => {
               const Icon = f.icon;
               return (
-                <div key={i} className="bg-white p-8 rounded-[2rem] shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group hover:-translate-y-2">
-                  <div className="w-16 h-16 mb-6 bg-smit-blue-light rounded-2xl flex items-center justify-center text-smit-blue group-hover:bg-smit-blue group-hover:text-white transition-all shadow-inner">
+                <div key={i} className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-2xl transition-all duration-500 group hover:-translate-y-2">
+                  <div className={`w-16 h-16 mb-6 bg-gradient-to-br ${f.color} rounded-2xl flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
                     <Icon size={30} />
                   </div>
                   <h4 className="font-display font-black text-xl text-gray-900 mb-2">{f.title}</h4>
@@ -127,145 +174,209 @@ export default function Home() {
       </section>
 
       {/* ========== COURSES SECTION ========== */}
-      <section className="bg-white py-24 md:py-32">
+      <section className="bg-gray-50 py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col lg:flex-row items-end justify-between gap-8 mb-16">
-            <div className="max-w-2xl">
-              <span className="section-label mb-5">Courses</span>
-              <h2 className="text-3xl md:text-5xl font-display font-black text-gray-900">
-                Browse Our <span className="text-smit-blue">Most Popular</span> Programs
-              </h2>
-            </div>
-            <Link to="/courses" className="text-smit-blue font-bold flex items-center gap-2 hover:translate-x-2 transition-transform">
-              View All Courses <ArrowRight size={20} />
-            </Link>
+          {/* Section Header */}
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-display font-black text-gray-900">
+              Browse Our <span className="text-smit-blue">Top Courses</span>
+            </h2>
           </div>
 
-          <div className="flex flex-wrap gap-3 mb-12 scroll-hide overflow-x-auto pb-4">
+          {/* Category Tabs */}
+          <div className="flex flex-wrap justify-center gap-3 mb-16">
             {tabs.map((tab) => (
               <button key={tab} onClick={() => setActiveTab(tab)}
-                className={`px-6 py-3 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all tracking-wider ${
+                className={`px-6 py-3 rounded-xl text-sm font-bold whitespace-nowrap transition-all tracking-wide flex items-center gap-2 ${
                   activeTab === tab
-                    ? 'bg-smit-blue text-white shadow-xl shadow-smit-blue/30 scale-105'
-                    : 'bg-white text-gray-500 hover:bg-gray-50 border border-gray-200'
+                    ? 'bg-smit-blue text-white shadow-lg shadow-blue-500/25'
+                    : 'bg-white text-gray-500 hover:bg-gray-100 border border-gray-200'
                 }`}
               >
-                {tab === 'Admissions Open' && <span className="mr-2">🔥</span>}
-                {tab.toUpperCase()}
+                {tab === 'Admissions Open' && <Sparkles size={16} />}
+                {tab}
               </button>
             ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+          {/* Courses Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {isLoading ? (
               <div className="col-span-full py-20 flex justify-center"><Loader2 className="animate-spin text-smit-blue" size={40} /></div>
             ) : filteredCourses.length > 0 ? (
               filteredCourses.map(course => (
-                <div key={course.id} className="group bg-white rounded-[2.5rem] border border-gray-100 shadow-sm hover:shadow-2xl transition-all duration-500 overflow-hidden">
-                  <div className="relative aspect-video overflow-hidden">
+                <div key={course.id} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 group flex flex-col">
+                  {/* Course Image */}
+                  <div className="relative aspect-[16/10] overflow-hidden bg-gray-100">
                     {course.isOpen && (
-                      <div className="absolute top-5 right-5 bg-smit-red text-white text-[10px] font-black uppercase tracking-widest py-1.5 px-4 rounded-full shadow-lg z-10 backdrop-blur-sm animate-pulse">
-                        Admission Open
+                      <div className="absolute top-4 right-4 z-10">
+                        <div className="relative">
+                          <div className="bg-red-600 text-white text-[10px] font-black uppercase tracking-wider py-1 px-3 rounded-sm">
+                            Admission
+                          </div>
+                          <div className="bg-yellow-400 text-red-700 text-[10px] font-black uppercase tracking-wider py-0.5 px-3 -mt-1 ml-4 rounded-sm">
+                            Open
+                          </div>
+                        </div>
                       </div>
                     )}
-                    <img src={course.image_url || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80'} alt={course.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
-                      <button className="bg-white text-smit-blue px-6 py-3 rounded-xl font-bold text-sm shadow-xl flex items-center gap-2">
-                         <Play size={16} fill="currentColor" /> Preview Syllabus
-                      </button>
-                    </div>
+                    <img src={course.image_url || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80'} alt={course.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
-                  <div className="p-8 sm:p-10">
-                    <div className="text-[10px] font-black text-smit-blue uppercase tracking-[0.2em] mb-3">{course.category}</div>
-                    <h3 className="font-display font-black text-2xl text-gray-900 mb-4 leading-snug group-hover:text-smit-blue transition-colors">
+
+                  {/* Course Content */}
+                  <div className="p-6 flex flex-col flex-grow">
+                    <h3 className="font-display font-bold text-lg text-gray-900 mb-2 leading-snug group-hover:text-smit-blue transition-colors">
                       {course.title}
                     </h3>
-                    <p className="text-gray-500 font-medium text-sm mb-8 line-clamp-2 leading-relaxed">
+                    <p className="text-gray-500 text-sm mb-6 line-clamp-2 leading-relaxed flex-grow">
                       {course.description}
                     </p>
-                    <div className="flex items-center justify-between pt-6 border-t border-gray-50">
-                      <Link to="/courses" className="btn-smit px-8 py-3.5 text-xs text-white font-bold tracking-widest uppercase rounded-2xl">
+
+                    {/* Footer: Enroll Button + Duration */}
+                    <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+                      <Link to="/courses" className="bg-smit-blue hover:bg-smit-blue-dark text-white px-6 py-2.5 rounded-full text-sm font-bold transition-all">
                         Enroll Now
                       </Link>
                       <div className="text-right">
-                        <div className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mb-1">Duration</div>
-                        <div className="text-gray-900 font-black text-sm">{course.duration}</div>
+                        <div className="text-xs text-gray-400 font-medium">Duration</div>
+                        <div className="text-gray-900 font-bold text-sm">{course.duration}</div>
                       </div>
                     </div>
                   </div>
                 </div>
               ))
             ) : (
-              <div className="col-span-full py-16 text-center bg-gray-50 rounded-3xl border border-dashed border-gray-300">
+              <div className="col-span-full py-16 text-center bg-white rounded-2xl border border-dashed border-gray-300">
                 <p className="font-bold text-gray-500">No courses are available right now.</p>
-                <p className="text-sm text-gray-400">Admin will add new courses soon.</p>
+                <p className="text-sm text-gray-400 mt-1">Admin will add new courses soon.</p>
               </div>
             )}
           </div>
         </div>
       </section>
 
-      {/* ========== LATEST SOCIALS ========== */}
-      <section className="bg-[#F7F8FC] py-24 md:py-32">
-        <div className="max-w-7xl mx-auto px-6 text-center mb-16">
-          <span className="section-label mb-5 mx-auto">Latest Updates</span>
-          <h2 className="text-3xl md:text-5xl font-display font-black text-gray-900">
-             Follow Our <span className="text-smit-blue">Social Feed</span>
-          </h2>
+      {/* ========== HOW IT WORKS ========== */}
+      <section className="bg-gray-50 py-24 md:py-32">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="inline-block bg-smit-blue text-white text-xs font-bold uppercase tracking-widest px-5 py-2 rounded-full mb-5">How It Works</span>
+            <h2 className="text-3xl md:text-5xl font-display font-black text-gray-900">
+              Simple <span className="bg-gradient-to-r from-smit-blue to-smit-green bg-clip-text text-transparent">3-Step Process</span>
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { step: '01', title: 'Apply Online', desc: 'Browse courses and submit your application through the enrollment form.', icon: BookOpen },
+              { step: '02', title: 'Admin Review', desc: 'Admin reviews your application and approves it if eligible.', icon: ShieldCheck },
+              { step: '03', title: 'Start Learning', desc: 'Once approved, signup with your CNIC & Roll Number to access the student portal.', icon: GraduationCap },
+            ].map((item, i) => {
+              const Icon = item.icon;
+              return (
+                <div key={i} className="relative bg-white rounded-3xl p-8 shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300">
+                  <div className="absolute -top-4 -left-4 w-12 h-12 bg-gradient-to-br from-smit-blue to-smit-blue-dark rounded-xl flex items-center justify-center text-white font-black text-sm shadow-lg">
+                    {item.step}
+                  </div>
+                  <div className="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center text-smit-blue mb-6 mt-4">
+                    <Icon size={32} />
+                  </div>
+                  <h3 className="font-display font-bold text-xl text-gray-900 mb-3">{item.title}</h3>
+                  <p className="text-gray-500 leading-relaxed">{item.desc}</p>
+                </div>
+              );
+            })}
+          </div>
         </div>
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {[1, 2, 3].map(id => (
-            <div key={id} className="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden hover:shadow-2xl transition-all group">
-              <div className="p-6 flex items-center justify-between border-b border-gray-50">
-                <div className="flex items-center gap-3 text-left">
-                  <div className="w-12 h-12 rounded-2xl bg-smit-blue flex items-center justify-center text-white font-black text-sm">S</div>
-                  <div>
-                    <h5 className="font-bold text-gray-900 text-sm">Saylani Mass IT Training</h5>
-                    <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Posted on Facebook</span>
+      </section>
+
+      {/* ========== LATEST UPDATES / NEWS SECTION ========== */}
+      <section className="bg-gray-50 py-24 md:py-32">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
+            <div>
+              <span className="inline-block bg-smit-blue text-white text-xs font-bold uppercase tracking-widest px-5 py-2 rounded-full mb-5">Latest Updates</span>
+              <h2 className="text-3xl md:text-5xl font-display font-black text-gray-900">
+                 News & <span className="bg-gradient-to-r from-smit-blue to-smit-green bg-clip-text text-transparent">Announcements</span>
+              </h2>
+              <p className="text-gray-600 mt-4 text-lg max-w-2xl">Stay updated with the latest developments, new course launches, and student success stories from SMIT.</p>
+            </div>
+            <a href="https://www.facebook.com/saylani.smit" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-smit-blue font-bold hover:underline shrink-0">
+              View All on Facebook <ExternalLink size={18} />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {socialPosts.map((post, i) => (
+              <div key={post.id} className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-500 group flex flex-col">
+                {/* Image Section */}
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <img src={post.image} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                  <div className="absolute top-4 left-4">
+                    <span className="bg-white/90 backdrop-blur-sm text-smit-blue text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-sm">
+                      {post.platform}
+                    </span>
                   </div>
                 </div>
-                <button className="text-smit-blue hover:scale-110 transition-transform">
-                  <ExternalLink size={20} />
-                </button>
-              </div>
-              <div className="aspect-square bg-gray-100 overflow-hidden relative">
-                <img src={`https://images.unsplash.com/photo-1540317580384-e5d43616b9aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80&sig=${id}`} alt="Post" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <span className="text-white text-xs font-black tracking-widest border-2 border-white px-6 py-3 rounded-xl uppercase">Like & Share</span>
+
+                {/* Content Section */}
+                <div className="p-6 flex flex-col flex-grow">
+                  {/* Date & Meta */}
+                  <div className="flex items-center gap-2 text-xs text-gray-400 mb-3">
+                    <span className="font-medium text-smit-blue">SMIT Official</span>
+                    <span>•</span>
+                    <span>{i === 0 ? '2 days ago' : i === 1 ? '5 days ago' : '1 week ago'}</span>
+                  </div>
+
+                  {/* Title */}
+                  <h4 className="font-display font-bold text-lg text-gray-900 mb-3 leading-snug group-hover:text-smit-blue transition-colors">
+                    {post.title}
+                  </h4>
+
+                  {/* Description */}
+                  <p className="text-gray-600 text-sm leading-relaxed mb-6 flex-grow line-clamp-3">
+                    {post.content}
+                  </p>
+
+                  {/* Footer Actions */}
+                  <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+                    <div className="flex items-center gap-4 text-xs text-gray-500">
+                      <span className="flex items-center gap-1.5 hover:text-smit-blue transition-colors cursor-pointer">
+                        <Star size={14} className="text-smit-blue fill-current" /> {post.likes}
+                      </span>
+                      <span className="flex items-center gap-1.5 hover:text-smit-blue transition-colors cursor-pointer">
+                        💬 {post.comments}
+                      </span>
+                    </div>
+                    <button className="text-smit-blue hover:text-smit-blue-dark transition-colors">
+                      <ExternalLink size={18} />
+                    </button>
+                  </div>
                 </div>
               </div>
-              <div className="p-8 text-left">
-                <p className="text-gray-600 font-medium text-sm leading-relaxed mb-6 line-clamp-3">
-                  Alhamdulillah! SMIT has successfully completed the registration for the new Batch of Web & Mobile App Development. Congratulations to all selected candidates!
-                </p>
-                <div className="flex items-center gap-6 text-xs font-black text-gray-300">
-                  <span className="flex items-center gap-1.5"><Sparkles size={14} className="text-smit-blue" /> 2.4K Likes</span>
-                  <span>142 Comments</span>
-                </div>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ========== FINAL CTA ========== */}
-      <section className="bg-smit-navy py-24 md:py-32 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-full h-full bg-smit-blue/10 -skew-y-6 translate-y-1/2" />
+      <section className="bg-gradient-to-br from-smit-navy via-smit-blue-dark to-smit-navy py-24 md:py-32 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-l from-smit-blue/20 to-transparent" />
+        <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-smit-green/10 rounded-full blur-3xl" />
+
         <div className="max-w-7xl mx-auto px-6 text-center relative z-10">
-          <h2 className="text-3xl md:text-6xl font-display font-black text-white mb-8 tracking-tighter shadow-sm">
-            Ready to Start Your <br className="hidden sm:block" />
-            <span className="text-smit-green">IT Journey?</span>
+          <h2 className="text-3xl md:text-6xl font-display font-black text-white mb-8 tracking-tight">
+            Ready to Get <br className="hidden sm:block" />
+            <span className="bg-gradient-to-r from-smit-green to-green-400 bg-clip-text text-transparent">Started?</span>
           </h2>
-          <p className="text-blue-200/70 text-lg md:text-xl mb-12 max-w-2xl mx-auto font-medium leading-relaxed">
-            Join 1 million+ students already learning and earning with SMIT. The best part? It's completely free for the youth of Pakistan.
+          <p className="text-blue-200/80 text-lg md:text-xl mb-12 max-w-2xl mx-auto font-medium leading-relaxed">
+            Apply for courses, manage leave requests, and track your progress. Admin approval required for enrollment.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-            <Link to="/courses" className="btn-smit-green w-full sm:w-auto px-12 py-5 text-base font-black tracking-widest uppercase hover:shadow-smit-green/40 shadow-2xl transition-all">
-              Apply Now
+            <Link to="/login" className="w-full sm:w-auto px-12 py-5 text-base font-black tracking-wider uppercase hover:shadow-green-500/40 shadow-2xl transition-all bg-gradient-to-r from-smit-green to-green-500 text-white rounded-xl hover:-translate-y-1">
+              Student Login / Signup
             </Link>
-            <button className="bg-white/10 hover:bg-white/20 text-white w-full sm:w-auto px-12 py-5 rounded-2xl text-base font-black tracking-widest uppercase border border-white/20 transition-all">
-              Our Vision
-            </button>
+            <Link to="/courses" className="w-full sm:w-auto px-12 py-5 rounded-xl text-base font-black tracking-wider uppercase border-2 border-white/30 text-white hover:bg-white/10 transition-all">
+              Browse Courses
+            </Link>
           </div>
         </div>
       </section>
