@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Eye, CheckCircle, XCircle, Loader2, Calendar, MapPin, User, Mail, Phone, Search, Clock, AlertCircle } from 'lucide-react';
+import { Eye, CheckCircle, XCircle, X, Loader2, Calendar, MapPin, User, Mail, Phone, Search, Clock, AlertCircle, FileUp } from 'lucide-react';
+import * as XLSX from 'xlsx';
 import { supabase } from '../../lib/supabase';
 import toast from 'react-hot-toast';
 
@@ -117,6 +118,56 @@ export default function ApplicationsReview() {
     setIsLoading(false);
   };
 
+  const handleFileUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = async (evt) => {
+      try {
+        const bstr = evt.target.result;
+        const wb = XLSX.read(bstr, { type: 'binary' });
+        const wsname = wb.SheetNames[0];
+        const ws = wb.Sheets[wsname];
+        const data = XLSX.utils.sheet_to_json(ws);
+
+        // Excel columns: Name, Email, Phone, CNIC, FatherName, Course, City, Campus, Qualification, ComputerLevel, DOB
+        const newApplications = data.map(item => ({
+          student_name: item.Name || item.name || '',
+          student_email: item.Email || item.email || '',
+          student_phone: item.Phone || item.phone || '',
+          student_cnic: item.CNIC || item.cnic || '',
+          father_name: item.FatherName || item.father_name || item['Father Name'] || '',
+          course_id: parseInt(item.CourseID) || null,
+          country: item.Country || 'Pakistan',
+          city: item.City || 'Karachi',
+          campus: item.Campus || 'Gulshan Campus',
+          qualification: item.Qualification || 'Matric',
+          computer_proficiency: item.ComputerLevel || item['Computer Level'] || 'Beginner',
+          date_of_birth: item.DOB || item.dob || item['Date of Birth'] || null,
+          status: 'Pending'
+        })).filter(app => app.student_name && app.student_email && app.student_cnic);
+
+        if (newApplications.length > 0) {
+          try {
+            const { error } = await supabase.from('course_applications').insert(newApplications);
+            if (error) throw error;
+          } catch (err) {
+            console.error('Supabase insert error:', err);
+          }
+
+          setApplications([...newApplications, ...applications]);
+          toast.success(`Successfully loaded ${newApplications.length} applications from Excel.`);
+        } else {
+          toast.error('No valid data found. Ensure columns: Name, Email, CNIC');
+        }
+      } catch {
+        toast.error('Error parsing Excel file.');
+      }
+    };
+    reader.readAsBinaryString(file);
+  };
+
   const handleAction = async (id, newStatus) => {
     try {
       const app = applications.find(a => a.id === id);
@@ -191,9 +242,22 @@ export default function ApplicationsReview() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-display font-bold text-gray-900">Course Applications</h1>
-        <p className="text-gray-500 text-sm mt-1">Review and manage student course applications</p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-display font-bold text-gray-900">Course Applications</h1>
+          <p className="text-gray-500 text-sm mt-1">Review and manage student course applications</p>
+        </div>
+        <div className="relative group">
+          <input
+            type="file"
+            accept=".xlsx, .xls"
+            onChange={handleFileUpload}
+            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+          />
+          <button className="bg-gradient-to-r from-smit-blue to-smit-blue-dark text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 hover:shadow-lg hover:shadow-blue-500/25 transition-all">
+            <FileUp size={18} /> Upload Excel
+          </button>
+        </div>
       </div>
 
       {/* Stats */}
